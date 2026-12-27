@@ -4,6 +4,9 @@
 #include <stddef.h>
 #include <sys/types.h>
 
+/* Печатает диагностическое сообщение об ошибке в stderr (одной строкой, атомарно для потоков). */
+void log_error(const char *format, ...);
+
 /* Разбирает беззнаковое целое число из десятичной строки. */
 int number(const char *text, unsigned long long *value);
 
@@ -25,8 +28,8 @@ ssize_t receive(int fd, char *buf, size_t size);
 /* Отправляет весь буфер в сокет, обрабатывая частичную запись и EINTR. */
 int send_all(int fd, const char *data, size_t size);
 
-/* Устанавливает таймауты приёма и передачи на сокете (15 секунд). */
-void set_timeouts(int fd);
+/* Устанавливает таймауты приёма и передачи на сокете (15 секунд); при ошибке пишет в лог и возвращает 0. */
+int set_timeouts(int fd);
 
 /* Отправляет клиенту короткий HTTP/1.0-ответ с кодом ошибки. */
 void error_reply(int fd, const char *status);
